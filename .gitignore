@@ -1,6 +1,8 @@
 .settings/
 .vscode/
 .kilo/
+build/
+.clangd
 CMakeLists.txt.user
 CMakeCache.txt
 CMakeFiles
