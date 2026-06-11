@@ -44,15 +44,28 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 
 # Add sources to executable
 file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/App/Src/*.c)
+
+# FreeModbus (RTU only) library + STM32F4xx porting layer
+file(GLOB MODBUS_SOURCES CONFIGURE_DEPENDS
+    ${CMAKE_SOURCE_DIR}/lib/modbus/*.c
+    ${CMAKE_SOURCE_DIR}/lib/modbus/functions/*.c
+    ${CMAKE_SOURCE_DIR}/lib/modbus/rtu/*.c
+    ${CMAKE_SOURCE_DIR}/lib/modbus/port/*.c
+)
+
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     ${APP_SOURCES}
+    ${MODBUS_SOURCES}
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
     ${CMAKE_SOURCE_DIR}/App/Inc
+    ${CMAKE_SOURCE_DIR}/lib/modbus/include
+    ${CMAKE_SOURCE_DIR}/lib/modbus/rtu
+    ${CMAKE_SOURCE_DIR}/lib/modbus/port
 )
 
 # Add project symbols (macros)
