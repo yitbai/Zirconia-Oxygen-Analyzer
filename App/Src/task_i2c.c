@@ -12,7 +12,6 @@
 
 #include "task_i2c.h"
 #include "ads1115.h"
-#include "modbus_app.h"
 
 /* 两次采样之间的间隔（ms） */
 #define ADS1115_SAMPLE_PERIOD_MS 100
@@ -42,11 +41,6 @@ static void task_i2c_run(void *argument)
 
         /* 队列满时丢弃最旧策略由消费者保证，这里非阻塞投递，满则丢弃本次采样。 */
         (void)osMessageQueuePut(adsDataQueueHandle, &raw, 0, 0);
-
-        /* 同步到 Modbus 保持寄存器，供上位机读取（按位拷贝，主机端按有符号解释）。 */
-        int16_t mv = (int16_t)(ADS1115_RawToVoltage(raw) * 1000.0f);
-        MB_App_SetHolding(MB_APP_REG_ADS1115_RAW, (uint16_t)raw);
-        MB_App_SetHolding(MB_APP_REG_ADS1115_MV, (uint16_t)mv);
 
         osDelay(ADS1115_SAMPLE_PERIOD_MS);
     }
