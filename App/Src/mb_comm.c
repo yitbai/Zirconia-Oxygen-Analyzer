@@ -65,6 +65,11 @@ void mb_comm_set_o2_concentration(uint16_t val)
     MB_App_SetHolding(MB_APP_REG_O2_CONCENTRATION, val);
 }
 
+uint16_t mb_comm_get_probe_set_temp(void)
+{
+    return MB_App_GetHolding(MB_APP_REG_PROBE_SET_TEMP);
+}
+
 uint16_t mb_comm_get_heating_switch(void)
 {
     return MB_App_GetHolding(MB_APP_REG_HEATING_SWITCH);

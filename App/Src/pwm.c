@@ -10,13 +10,13 @@
 
 #include "pwm.h"
 
-extern TIM_HandleTypeDef htim4;  // CubeMX 生成的 TIM4 句柄
+extern TIM_HandleTypeDef htim1;  // CubeMX 生成的 TIM1 句柄 (CH1 PA8 加热器PWM)
 
 static uint16_t current_duty = 0;
 
 void PWM_Init(void) {
     // 启动 PWM
-    HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_1);
+    HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
     current_duty = 0;
 }
 
@@ -26,7 +26,7 @@ void PWM_Set_Duty(uint16_t duty) {
     if (duty < PWM_MIN_DUTY) duty = PWM_MIN_DUTY;
 
     // 设置比较值 (占空比 = duty / PWM_PERIOD * 100%)
-    __HAL_TIM_SET_COMPARE(&htim4, TIM_CHANNEL_1, duty);
+    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, duty);
     current_duty = duty;
 }
 
@@ -35,6 +35,6 @@ uint16_t PWM_Get_Duty(void) {
 }
 
 void PWM_Stop(void) {
-    HAL_TIM_PWM_Stop(&htim4, TIM_CHANNEL_1);
+    HAL_TIM_PWM_Stop(&htim1, TIM_CHANNEL_1);
     current_duty = 0;
 }

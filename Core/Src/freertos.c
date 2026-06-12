@@ -29,6 +29,7 @@
 #include "modbus_app.h"
 #include "task_i2c.h"
 #include "mb_comm.h"
+#include "task_temp_ctrl.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -103,6 +104,7 @@ void MX_FREERTOS_Init(void) {
     MB_App_Init();
     task_i2c_new();
     mb_comm_init();
+    task_temp_ctrl_new();
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */

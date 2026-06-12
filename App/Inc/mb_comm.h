@@ -45,6 +45,12 @@ void mb_comm_set_probe_real_temp(uint16_t val);
 void mb_comm_set_o2_concentration(uint16_t val);
 
 /**
+ * @brief 读取上位机设定的探头目标温度。
+ * @return 设定温度值
+ */
+uint16_t mb_comm_get_probe_set_temp(void);
+
+/**
  * @brief 读取上位机设定的系统加热开关状态。
  * @return 0=关闭, 1=开启
  */
