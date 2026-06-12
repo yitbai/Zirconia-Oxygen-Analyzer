@@ -30,6 +30,11 @@ extern "C" {
 #define MB_APP_REG_HOLDING_START   ( 0x0000 )
 #define MB_APP_REG_HOLDING_NREGS   ( 100 )
 
+/* ----------------------- 保持寄存器映射 -----------------------------------*/
+/* 下标即 MB_App_Get/SetHolding() 的 index；上位机 PDU 地址 = index + 1。 */
+#define MB_APP_REG_ADS1115_RAW     ( 0 )   /*!< ADS1115 原始转换值(有符号16位) */
+#define MB_APP_REG_ADS1115_MV      ( 1 )   /*!< ADS1115 电压，单位 mV(有符号16位) */
+
 /**
  * @brief 初始化并启动 Modbus RTU 从站。
  *        完成 eMBInit() / eMBEnable()，并创建周期轮询任务。

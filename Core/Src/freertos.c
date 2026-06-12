@@ -27,6 +27,7 @@
 /* USER CODE BEGIN Includes */
 #include "led_control.h"
 #include "modbus_app.h"
+#include "task_i2c.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -99,6 +100,7 @@ void MX_FREERTOS_Init(void) {
   /* add threads, ... */
     task_led_blink_new(4);
     MB_App_Init();
+    task_i2c_new();
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
