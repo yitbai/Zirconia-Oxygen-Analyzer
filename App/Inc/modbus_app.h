@@ -32,8 +32,12 @@ extern "C" {
 
 /* ----------------------- 保持寄存器映射 -----------------------------------*/
 /* 下标即 MB_App_Get/SetHolding() 的 index；上位机 PDU 地址 = index + 1。 */
-#define MB_APP_REG_ADS1115_RAW     ( 0 )   /*!< ADS1115 原始转换值(有符号16位) */
-#define MB_APP_REG_ADS1115_MV      ( 1 )   /*!< ADS1115 电压，单位 mV(有符号16位) */
+#define MB_APP_REG_ADS1115_RAW      ( 0 )   /*!< ADS1115 原始转换值(有符号16位) */
+#define MB_APP_REG_ADS1115_MV       ( 1 )   /*!< ADS1115 电压，单位 mV(有符号16位) */
+#define MB_APP_REG_PROBE_SET_TEMP   ( 2 )   /*!< 氧化锆加热探头设定温度 */
+#define MB_APP_REG_PROBE_REAL_TEMP  ( 3 )   /*!< 氧化锆加热探头实时温度 */
+#define MB_APP_REG_O2_CONCENTRATION ( 4 )   /*!< 氧分析仪氧气浓度 */
+#define MB_APP_REG_HEATING_SWITCH   ( 5 )   /*!< 系统加热开关 (0=关, 1=开) */
 
 /**
  * @brief 初始化并启动 Modbus RTU 从站。
