@@ -15,6 +15,8 @@
 #include "task_i2c.h"
 #include "ads1115.h"
 #include "modbus_app.h"
+#include "o2_sensor.h"
+#include "thermocouple.h"
 #include "cmsis_os2.h"
 
 #define MB_COMM_TASK_PERIOD_MS  100
@@ -39,6 +41,13 @@ static void task_mb_comm_run(void *argument)
             int16_t mv = (int16_t)(ADS1115_RawToVoltage(raw) * 1000.0f);
             MB_App_SetHolding(MB_APP_REG_ADS1115_RAW, (uint16_t)raw);
             MB_App_SetHolding(MB_APP_REG_ADS1115_MV, (uint16_t)mv);
+
+            float emf_v = ADS1115_RawToVoltage(raw);
+            float temp_c = get_temp();
+            float o2 = O2_Calculate(emf_v, temp_c);
+            if (o2 >= 0.0f) {
+                MB_App_SetHolding(MB_APP_REG_O2_CONCENTRATION, (uint16_t)(o2 * 10.0f));
+            }
         }
 
         osDelay(MB_COMM_TASK_PERIOD_MS);
