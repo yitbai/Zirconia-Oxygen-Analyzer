@@ -3,7 +3,14 @@
  * @author yitBai (yit.bai@outout.com)
  * @brief Modbus 通信集中管理模块。负责：
  *        - 从 ADS1115 数据队列读取采样值并同步到保持寄存器
+ *              1. 从 adsDataQueueHandle 消息队列获得原始数据
+ *              2. 原始数据写入 modbus MB_APP_REG_ADS1115_RAW 寄存器
+ *              3. 转化后电流数据写入 MB_APP_REG_ADS1115_MV
  *        - 提供接口供外部任务读写温度/浓度/加热开关等寄存器
+ *              1. 探头温度设定值：写
+ *              2. 探头实时温度：写
+ *              3. 氧浓度：写
+ *              3. 开关状态：读
  * @version 0.1
  * @date 2026-06-12
  *

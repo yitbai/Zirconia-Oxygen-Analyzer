@@ -1,8 +1,12 @@
 /**
  * @file task_i2c.h
  * @author yitBai (yit.bai@outlook.com)
- * @brief I2C 采集任务相关头文件。周期性驱动 ADS1115 采样，
- *        并将原始采样值投递到消息队列供其它模块读取。
+ * @brief 使用 I2C 采集 ads1115 任务相关头文件。
+ *
+ *        ADS1115 采样的应用层：
+ *        1. 创建 "ADS1115 Task" 用于周期性采样
+ *        2. 将 ads1115 的转换寄存器原始数据放入 adsDataQueueHandle 消息队列
+ *
  * @version 0.1
  * @date 2026-06-12
  *

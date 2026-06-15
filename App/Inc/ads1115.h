@@ -2,6 +2,9 @@
  * @file ads1115.h
  * @author yitBai (yit.bai@outlook.com)
  * @brief 使用ADS1115进行模拟信号采集的驱动头文件
+ *
+ *        仅做对ADS1115的操作封装，供应用层调用。
+ *
  *        采用 I2C2 中断模式收发，内部用信号量将异步传输封装为同步接口。
  * @version 0.1
  * @date 2026-06-11
