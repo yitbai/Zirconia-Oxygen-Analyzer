@@ -18,4 +18,5 @@ void User_App_Init( )
     MB_App_Init();
     task_i2c_new();
     mb_comm_init();
+    TLC5615_Init();         /* DAC 输出：CS 置高 + 上电输出 0 */
 }

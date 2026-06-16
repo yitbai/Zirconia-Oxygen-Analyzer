@@ -65,6 +65,8 @@ void Error_Handler(void);
 #define LED2_GPIO_Port GPIOC
 #define LED3_Pin GPIO_PIN_3
 #define LED3_GPIO_Port GPIOC
+#define DAC_CS_Pin GPIO_PIN_4
+#define DAC_CS_GPIO_Port GPIOA
 #define KEY0_Pin GPIO_PIN_8
 #define KEY0_GPIO_Port GPIOC
 #define KEY1_Pin GPIO_PIN_9
