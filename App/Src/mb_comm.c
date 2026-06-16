@@ -43,7 +43,7 @@ static void task_mb_comm_run(void *argument)
 
             float f_raw = (float)raw;
             float f_mv  = (float)mv;
-            osMessageQueuePut(tempQueueHandle, &f_raw, 0, 0);
+            osMessageQueuePut(rawQueueHandle, &f_raw, 0, 0);
             osMessageQueuePut(currQueueHandle, &f_mv,  0, 0);
         }
 

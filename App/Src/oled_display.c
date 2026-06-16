@@ -12,11 +12,12 @@
 #include "oled_display.h"
 #include "oled.h"
 #include "stdio.h"
+#include <stdint.h>
 
-osMessageQueueId_t tempQueueHandle;
+osMessageQueueId_t rawQueueHandle;
 osMessageQueueId_t currQueueHandle;
 
-static float temperature = 0.0f;
+static uint16_t raw = 0;
 static float current = 0.0f;
 
 static void OLED_DisplayRefresh(void)
@@ -25,7 +26,7 @@ static void OLED_DisplayRefresh(void)
 
     OLED_NewFrame();
 
-    snprintf(buf, sizeof(buf), "Temp: %.1f C", temperature);
+    snprintf(buf, sizeof(buf), "RAW: %d", raw);
     OLED_PrintASCIIString(0, 0, buf, &afont16x8, OLED_COLOR_NORMAL);
 
     snprintf(buf, sizeof(buf), "Curr: %.2f A", current);
@@ -37,6 +38,7 @@ static void OLED_DisplayRefresh(void)
 void OLED_DisplayTask(void *argument)
 {
     (void)argument;
+    float raw_f;
     float val;
 
     OLED_Init();
@@ -44,9 +46,9 @@ void OLED_DisplayTask(void *argument)
 
     for (;;)
     {
-        if (osMessageQueueGet(tempQueueHandle, &val, NULL, 100) == osOK)
+        if (osMessageQueueGet(rawQueueHandle, &raw_f, NULL, 100) == osOK)
         {
-            temperature = val;
+            raw = (uint16_t)raw_f;
             OLED_DisplayRefresh();
         }
 

@@ -22,9 +22,9 @@ void User_App_Init( )
     /* ---- 1. FreeRTOS Task_New ------- */
     //task_led_blink_new(4);
     MB_App_Init();
-    task_i2c_new();
-    tempQueueHandle = osMessageQueueNew(4, sizeof(float), NULL);
+    rawQueueHandle = osMessageQueueNew(4, sizeof(float), NULL);
     currQueueHandle = osMessageQueueNew(4, sizeof(float), NULL);
+    task_i2c_new();
     mb_comm_init();
     osThreadNew(OLED_DisplayTask, NULL, &OLED_DisplayTask_Attr);
 }

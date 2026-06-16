@@ -14,7 +14,7 @@
 
 #include "cmsis_os.h"
 
-extern osMessageQueueId_t tempQueueHandle;
+extern osMessageQueueId_t rawQueueHandle;
 extern osMessageQueueId_t currQueueHandle;
 
 void OLED_DisplayTask(void *argument);
