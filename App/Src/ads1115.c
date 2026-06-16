@@ -31,6 +31,9 @@ static float g_full_scale = 2.048f;
 /* 传输完成同步信号量（二值），由 I2C 完成/错误回调释放 */
 static osSemaphoreId_t g_xfer_sem = NULL;
 
+/* I2C2 总线互斥锁，保护 ADS1115 与 OLED 共享总线 */
+osMutexId_t i2c2_mutex = NULL;
+
 /**
  * @brief 阻塞等待一次中断模式传输完成
  * @return 1 成功，0 超时
@@ -44,6 +47,9 @@ void ADS1115_Init(void)
 {
     if (g_xfer_sem == NULL) {
         g_xfer_sem = osSemaphoreNew(1, 0, NULL);
+    }
+    if (i2c2_mutex == NULL) {
+        i2c2_mutex = osMutexNew(NULL);
     }
 
     /* 写入配置寄存器，确认器件工作于单次测量模式（虽然为上电默认）。 */
@@ -68,10 +74,12 @@ void ADS1115_SetPGA(ADS1115_PGA_t pga)
     /* 寄存器为大端：高字节在前。 */
     uint8_t buf[2] = { (uint8_t)(g_config >> 8), (uint8_t)(g_config & 0xFF) };
 
+    osMutexAcquire(i2c2_mutex, osWaitForever);
     if (HAL_I2C_Mem_Write_IT(&ADS1115_HANDLE, ADS1115_ADDR, ADS1115_REG_CONFIG,
                              I2C_MEMADD_SIZE_8BIT, buf, sizeof(buf)) == HAL_OK) {
         (void)ADS1115_WaitXfer();
     }
+    osMutexRelease(i2c2_mutex);
 }
 
 void ADS1115_StartMeasure(void)
@@ -80,22 +88,27 @@ void ADS1115_StartMeasure(void)
     uint16_t cfg = g_config | ADS1115_OS_SINGLE;
     uint8_t buf[2] = { (uint8_t)(cfg >> 8), (uint8_t)(cfg & 0xFF) };
 
+    osMutexAcquire(i2c2_mutex, osWaitForever);
     if (HAL_I2C_Mem_Write_IT(&ADS1115_HANDLE, ADS1115_ADDR, ADS1115_REG_CONFIG,
                              I2C_MEMADD_SIZE_8BIT, buf, sizeof(buf)) == HAL_OK) {
         (void)ADS1115_WaitXfer();
     }
+    osMutexRelease(i2c2_mutex);
 }
 
 int16_t ADS1115_ReadConversion(void)
 {
     uint8_t buf[2] = { 0 };
 
+    osMutexAcquire(i2c2_mutex, osWaitForever);
     if (HAL_I2C_Mem_Read_IT(&ADS1115_HANDLE, ADS1115_ADDR, ADS1115_REG_CONVERSION,
                             I2C_MEMADD_SIZE_8BIT, buf, sizeof(buf)) == HAL_OK) {
         if (!ADS1115_WaitXfer()) {
+            osMutexRelease(i2c2_mutex);
             return 0; /* 超时，返回 0 */
         }
     }
+    osMutexRelease(i2c2_mutex);
 
     return (int16_t)(((uint16_t)buf[0] << 8) | buf[1]);
 }
@@ -108,8 +121,8 @@ float ADS1115_RawToVoltage(int16_t raw)
 
 /* ----------------------- HAL I2C 中断完成/错误回调 -------------------------
  * 运行于 I2C2_EV/ER 中断（优先级 5 == configMAX_SYSCALL_INTERRUPT_PRIORITY，
- * 允许调用 osSemaphoreRelease 的 FromISR 实现）。本工程 I2C2 仅挂载 ADS1115，
- * 故此处直接释放信号量即可。 */
+ * 允许调用 osSemaphoreRelease 的 FromISR 实现）。I2C2 由 ADS1115 与 OLED
+ * 共享，通过 i2c2_mutex 互斥保护。 */
 void HAL_I2C_MemTxCpltCallback(I2C_HandleTypeDef *hi2c)
 {
     if (hi2c->Instance == ADS1115_HANDLE.Instance) {

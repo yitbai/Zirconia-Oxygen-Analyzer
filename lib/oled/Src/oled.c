@@ -23,6 +23,7 @@
  */
 #include "oled.h"
 #include "i2c.h"
+#include "ads1115.h"
 #include <math.h>
 #include <stdlib.h>
 
@@ -48,7 +49,9 @@ uint8_t OLED_GRAM[OLED_PAGE][OLED_COLUMN];
  */
 void OLED_Send(uint8_t *data, uint8_t len)
 {
+  osMutexAcquire(i2c2_mutex, osWaitForever);
   HAL_I2C_Master_Transmit(&hi2c2, OLED_ADDRESS, data, len, HAL_MAX_DELAY);
+  osMutexRelease(i2c2_mutex);
 }
 
 /**

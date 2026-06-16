@@ -15,6 +15,7 @@
 #include "task_i2c.h"
 #include "ads1115.h"
 #include "modbus_app.h"
+#include "oled_display.h"
 #include "cmsis_os2.h"
 
 #define MB_COMM_TASK_PERIOD_MS  100
@@ -39,6 +40,11 @@ static void task_mb_comm_run(void *argument)
             int16_t mv = (int16_t)(ADS1115_RawToVoltage(raw) * 1000.0f);
             MB_App_SetHolding(MB_APP_REG_ADS1115_RAW, (uint16_t)raw);
             MB_App_SetHolding(MB_APP_REG_ADS1115_MV, (uint16_t)mv);
+
+            float f_raw = (float)raw;
+            float f_mv  = (float)mv;
+            osMessageQueuePut(tempQueueHandle, &f_raw, 0, 0);
+            osMessageQueuePut(currQueueHandle, &f_mv,  0, 0);
         }
 
         osDelay(MB_COMM_TASK_PERIOD_MS);

@@ -17,6 +17,9 @@
 #define __ADS1115_H
 
 #include <stdint.h>
+#include "cmsis_os2.h"
+
+extern osMutexId_t i2c2_mutex;
 
 #define ADS1115_ADDR (0x48 << 1) // I2C地址，左移1位以适应HAL库的要求
 
