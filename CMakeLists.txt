@@ -51,6 +51,7 @@ file(GLOB MODBUS_SOURCES CONFIGURE_DEPENDS
     ${CMAKE_SOURCE_DIR}/lib/modbus/functions/*.c
     ${CMAKE_SOURCE_DIR}/lib/modbus/rtu/*.c
     ${CMAKE_SOURCE_DIR}/lib/modbus/port/*.c
+    ${CMAKE_SOURCE_DIR}/lib/oled/Src/*.c
 )
 
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
@@ -66,6 +67,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_SOURCE_DIR}/lib/modbus/include
     ${CMAKE_SOURCE_DIR}/lib/modbus/rtu
     ${CMAKE_SOURCE_DIR}/lib/modbus/port
+    ${CMAKE_SOURCE_DIR}/lib/oled/Inc
 )
 
 # Add project symbols (macros)

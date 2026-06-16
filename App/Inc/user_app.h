@@ -18,6 +18,7 @@
 #include "mb_comm.h"
 #include "modbus_app.h"
 #include "task_i2c.h"
+#include "oled_display.h"
 
 void User_App_Init(void);
 

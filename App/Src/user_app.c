@@ -11,6 +11,12 @@
 
 #include "user_app.h"
 
+osThreadAttr_t OLED_DisplayTask_Attr = {
+  .name = "OLED_Display",
+  .stack_size = 256 * 4,
+  .priority = (osPriority_t) osPriorityNormal,
+};
+
 void User_App_Init( )
 {
     /* ---- 1. FreeRTOS Task_New ------- */
@@ -18,4 +24,5 @@ void User_App_Init( )
     MB_App_Init();
     task_i2c_new();
     mb_comm_init();
+    osThreadNew(OLED_DisplayTask, NULL, &OLED_DisplayTask_Attr);
 }
