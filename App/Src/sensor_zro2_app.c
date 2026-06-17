@@ -1,0 +1,71 @@
+/**
+ * @file adc_sensor.c
+ * @author yitBai (yit.bai@outlook.com)
+ * @brief 采集 adc 的 raw 数据，并转换为 curr 数据
+ *        建立两个消息队列，raw 和 curr，供oled和modbus通信使用
+ * @version 0.1
+ * @date 2026-06-16
+ * 
+ * @copyright (c) 2026 YitingBai. Licensed under the MIT License.
+ * 
+ */
+
+#include "stm32f4xx_hal.h"
+#include "user_app.h"
+#include "cmsis_os2.h"
+
+#define SENSOR_SAMPLE_INTERVAL 100
+
+/* ----------- Task ------------------ */
+
+osThreadAttr_t Zro2_Sensor_Attr = {
+  .name = "Zro2_sensor_collect",
+  .stack_size = 256 * 4,
+  .priority = ADS_SENSOR_PRIORITY,
+};
+
+/// 采集数据投递给 OLED 显示任务的消息队列
+osMessageQueueId_t ZRO2_OledQueueHandle = NULL;
+/// 采集数据投递给 Modbus 通信任务的消息队列
+osMessageQueueId_t ZRO2_MbQueueHandle = NULL;
+
+/**
+ * @brief 开启ZRO2的循环采样任务
+ *        将采集数据分别投递到 OLED 与 Modbus 两个消息队列
+ * @param argument 传入的 ADS1115 增益设置（ADS1115_PGA_t）
+ */
+void ZRO2_Sensor_Task(void* argument)
+{
+  ADS1115_PGA_t pga = (ADS1115_PGA_t)(uint32_t)argument;
+
+  /// 调度器已启动，此处再做依赖 I2C/信号量的硬件配置
+  ADS1115_SetPGA(pga);
+
+  for(;;) {
+    ZRO2_Msg_t msg;
+
+    ADS1115_StartMeasure();
+    osDelay(ADS1115_CONV_DELAY_MS); ///< 等待转换完成
+
+    msg.raw = ADS1115_ReadConversion();
+    msg.current = ADS1115_RawToVoltage(msg.raw);
+    msg.error = 0;
+
+    /// 同一份数据分别投递给两个消费者，互不影响
+    (void)osMessageQueuePut(ZRO2_OledQueueHandle, &msg, 0, 0);
+    (void)osMessageQueuePut(ZRO2_MbQueueHandle, &msg, 0, 0);
+
+    osDelay(SENSOR_SAMPLE_INTERVAL); ///< 采样周期
+  }
+}
+
+void ZRO2_Sensor_Start(ADS1115_PGA_t pga)
+{
+    /// 1. 创建同步对象（信号量/互斥锁）——非阻塞，可在调度器启动前执行
+    ADS1115_Init();
+    /// 2. 创建两个消息队列：分别供 OLED 显示与 Modbus 通信使用
+    ZRO2_OledQueueHandle = osMessageQueueNew(8, sizeof(ZRO2_Msg_t), NULL);
+    ZRO2_MbQueueHandle   = osMessageQueueNew(8, sizeof(ZRO2_Msg_t), NULL);
+    /// 3. 循环采集任务（硬件配置在任务体内完成，确保调度器已启动）
+    osThreadNew(ZRO2_Sensor_Task, (void *)(uint32_t)pga, &Zro2_Sensor_Attr);
+}

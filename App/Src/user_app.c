@@ -11,20 +11,22 @@
 
 #include "user_app.h"
 
-osThreadAttr_t OLED_DisplayTask_Attr = {
-  .name = "OLED_Display",
-  .stack_size = 256 * 4,
-  .priority = (osPriority_t) osPriorityNormal,
+const LED_t leds[4] = {
+    {GPIOC, LED0_Pin, 0},
+    {GPIOC, LED1_Pin, 0},
+    {GPIOC, LED2_Pin, 0},
+    {GPIOC, LED3_Pin, 0}
 };
+
+/// 读取上位机的氧化锆探头设定温度值
+volatile uint16_t SET_TEMP;
+/// 获取上位机的加热指令
+volatile uint16_t HEAT_ENABLE;
 
 void User_App_Init( )
 {
-    /* ---- 1. FreeRTOS Task_New ------- */
-    //task_led_blink_new(4);
-    MB_App_Init();
-    rawQueueHandle = osMessageQueueNew(4, sizeof(float), NULL);
-    currQueueHandle = osMessageQueueNew(4, sizeof(float), NULL);
-    task_i2c_new();
-    mb_comm_init();
-    osThreadNew(OLED_DisplayTask, NULL, &OLED_DisplayTask_Attr);
+  /* ---- 1. FreeRTOS Task_New ------- */
+  ZRO2_Sensor_Start(ADS1115_PGA_2_048);
+  Mb_Comm_Start();
+  Oled_Display_Start();
 }

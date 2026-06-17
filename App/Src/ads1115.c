@@ -52,8 +52,9 @@ void ADS1115_Init(void)
         i2c2_mutex = osMutexNew(NULL);
     }
 
-    /* 写入配置寄存器，确认器件工作于单次测量模式（虽然为上电默认）。 */
-    ADS1115_SetPGA(ADS1115_PGA_2_048);
+    /* 注意：实际写配置寄存器（含阻塞式 I2C 传输 + 信号量等待）必须在调度器
+     * 启动后、于任务上下文中通过 ADS1115_SetPGA() 完成，不能在此处调用，
+     * 否则会在 osKernelStart() 之前阻塞导致 HardFault。 */
 }
 
 void ADS1115_SetPGA(ADS1115_PGA_t pga)

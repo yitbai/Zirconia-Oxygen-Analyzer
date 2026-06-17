@@ -15,10 +15,17 @@
 #include "main.h"
 #include "ads1115.h"
 #include "led_control.h"
-#include "mb_comm.h"
-#include "modbus_app.h"
-#include "task_i2c.h"
-#include "oled_display.h"
+#include "mb_slave.h"
+#include "mb_app.h"
+#include "oled_display_app.h"
+#include "sensor_zro2_app.h"
+#include "cmsis_os2.h"
+
+enum USER_TASK_PRIORITY {
+    MB_COMM_PRIORITY = 24,
+    ADS_SENSOR_PRIORITY,
+    OLED_DISPLAY_PRIORITY,
+};
 
 void User_App_Init(void);
 

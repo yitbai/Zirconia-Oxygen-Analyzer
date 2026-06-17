@@ -36,7 +36,7 @@ To add new peripheral config: edit `ZrO2_Analyzer.ioc` in CubeMX, regenerate, th
 - New modules: create `App/Src/foo.c` + `App/Inc/foo.h`, they are auto-collected by `file(GLOB_RECURSE APP_SOURCES)`.
 - Include paths are set in root `CMakeLists.txt` — add new include dirs there if needed.
 - FreeRTOS tasks use CMSIS-RTOS v2 API (`cmsis_os2.h`), not the older `cmsis_os.h` port.
-- Modbus RTU slave on USART1 (PA9/PA10), TIM4 for inter-frame timeout. Config in `App/Inc/modbus_app.h`.
+- Modbus RTU slave on USART1 (PA9/PA10), TIM4 for inter-frame timeout. Config in `App/Inc/mb_app.h`.
 - ADS1115 ADC driver communicates via I2C1 (address `0x48` left-shifted).
 - All `.c` files under `App/Src/` are compiled — there is no per-file opt-in.
 
