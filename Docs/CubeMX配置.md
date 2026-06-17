@@ -1,0 +1,44 @@
+# 实际CubeMX配置
+
+## 引脚
+
+> ads1115, oled-display
+- PB9:  I2C2_SDA
+- PB10: I2C2_SCL
+
+> modbus, debug_urat
+- PA10: USART1_RX
+- PA9:  USART1_TX
+
+/*----------------- 丁飞 -----------------*/
+
+> 热电偶温度测量
+- PA0:  ADC1_CH0  /// NTC 热敏电阻冷端模拟输入
+- PA1:  ADC1_CH1  /// 热电偶电压模拟输入
+
+> PWM 输出
+- PB6:  TIM4_CH1 PWM  /// 加热器 PWM 输出
+
+/*----------------- 胡佳 -----------------*/
+
+> 热电偶温度测量
+- PA7:  冷端测温
+- PB1:  热端测温
+
+> EEPROM
+- PB6:  I2C1_SCL
+- PB7:  I2C1_SDA
+
+## TIM
+
+### TIM4
+> modbus 帧检测
+
+由 `lib/modbus/port/porttimer.c` 定义，而不是通过 CubeMX 配置。
+
+### TIM4
+> PWM 输出
+
+## 使用中断资源
+
+USART1, I2C2_EV/ER, TIM4, SysTick + FreeRTOS 异常
