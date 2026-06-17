@@ -11,6 +11,7 @@
  * 
  */
 
+#include "mb_app.h"
 #include "stm32f4xx_hal.h"
 #include "user_app.h"
 #include "cmsis_os2.h"
@@ -54,6 +55,15 @@ void ZRO2_Sensor_Task(void* argument)
     /// 同一份数据分别投递给两个消费者，互不影响
     (void)osMessageQueuePut(ZRO2_OledQueueHandle, &msg, 0, 0);
     (void)osMessageQueuePut(ZRO2_MbQueueHandle, &msg, 0, 0);
+
+    /*------------------氧浓度计算---------------------*/
+
+    float emf_v = msg.current;
+    float temp_c = SET_TEMP;
+    float o2 = O2_Calculate(emf_v, temp_c);
+    if (o2 >= 0.0f) {
+      MB_App_SetHolding(MB_APP_REG_O2_CONCENTRATION, (uint16_t)(o2 * 10.0f));
+    }
 
     osDelay(SENSOR_SAMPLE_INTERVAL); ///< 采样周期
   }

@@ -31,5 +31,5 @@ void User_App_Init( )
   ZRO2_Sensor_Start(ADS1115_PGA_2_048);
   Mb_Comm_Start();
   Oled_Display_Start();
-  task_temp_ctrl_new();
+  Pwm_Temp_Ctrl_Start();   ///< 探头温度PWM控制
 }

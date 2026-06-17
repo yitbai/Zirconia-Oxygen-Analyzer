@@ -20,10 +20,15 @@
 #include "oled_display_app.h"
 #include "sensor_zro2_app.h"
 #include "cmsis_os2.h"
-#include "task_temp_ctrl.h"
+#include "thermocouple.h"
+#include "pid.h"
+#include "pwm.h"
+#include "pwm_temp_app.h"
+#include "o2_sensor.h"
 
 enum USER_TASK_PRIORITY {
   MB_COMM_PRIORITY = 24,
+  PWM_TEMO_CTRL_PRIORITY,
   ADS_SENSOR_PRIORITY,
   OLED_DISPLAY_PRIORITY,
 };

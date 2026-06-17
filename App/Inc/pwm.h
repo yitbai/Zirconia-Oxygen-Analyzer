@@ -17,7 +17,7 @@
 #define PWM_MAX_DUTY        1000    // 最大占空比 (100%)
 #define PWM_MIN_DUTY        0       // 最小占空比 (0%)
 
-// 初始化 PWM (使用 TIM4_CH1, PD12)
+// 初始化 PWM (使用 TIM3_CH1, PD12)
 void PWM_Init(void);
 
 // 设置 PWM 占空比 (0~1000)
