@@ -2,7 +2,6 @@
 .vscode/
 .kilo/
 build/
-.mimocode/
 .clangd
 CMakeLists.txt.user
 CMakeCache.txt
