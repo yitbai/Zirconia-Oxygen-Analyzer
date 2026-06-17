@@ -1,17 +1,22 @@
 /**
- * @file modbus_app.c
+ * @file mb_slave.c
  * @author yitBai (yit.bai@outlook.com)
- * @brief 基于 FreeModbus(RTU) 的从站应用封装实现。
- *        - 保存一组保持寄存器并实现协议栈回调 eMBRegHoldingCB()
- *        - 在独立 FreeRTOS 任务中周期调用 eMBPoll()
- * @version 0.1
- * @date 2026-06-11
+ * @brief 基于 FreeModbus(RTU) 的从站应用封装，使用 USART1 收发。
+ *        对外提供保持寄存器(Holding Register)的读写访问
+ *        MB_App_Init 启用一个独立的FreeRTOS 任务周期性调用 eMBPoll() 处理协议栈。
+ *         
+ *        定义了供上位机读写的保持寄存器
+ *        对外提供了读写这些寄存器的使用方法
  *
+ * @version 0.2.1
+ * @date 2026-06-11
+ *       2026-06-16 v0.2 更名mb_slave.c重构为接口层
+ *                       将对特定寄存器的读写接口移动至此
  * @copyright (c) 2026 YitingBai. Licensed under the MIT License.
  *
  */
 
-#include "modbus_app.h"
+#include "mb_slave.h"
 
 #include "mb.h"
 #include "mbport.h"
@@ -133,4 +138,26 @@ eMBRegHoldingCB(UCHAR *pucRegBuffer, USHORT usAddress, USHORT usNRegs,
     }
 
     return eStatus;
+}
+
+/*---------------- Slave 从机的接口 ------------------------*/
+
+uint16_t mb_comm_get_probe_set_temp(void)
+{
+    return MB_App_GetHolding(MB_APP_REG_PROBE_SET_TEMP);
+}
+
+void mb_comm_set_probe_real_temp(uint16_t val)
+{
+    MB_App_SetHolding(MB_APP_REG_PROBE_REAL_TEMP, val);
+}
+
+void mb_comm_set_o2_concentration(uint16_t val)
+{
+    MB_App_SetHolding(MB_APP_REG_O2_CONCENTRATION, val);
+}
+
+uint16_t mb_comm_get_heating_switch(void)
+{
+    return MB_App_GetHolding(MB_APP_REG_HEATING_SWITCH);
 }

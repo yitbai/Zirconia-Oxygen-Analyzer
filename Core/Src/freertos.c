@@ -25,10 +25,6 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "led_control.h"
-#include "modbus_app.h"
-#include "task_i2c.h"
-#include "mb_comm.h"
 #include "user_app.h"
 #include "task_temp_ctrl.h"
 /* USER CODE END Includes */
