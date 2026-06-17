@@ -1,9 +1,9 @@
 /**
  * @file oled_display.h
  * @author yitBai (yit.bai@outlook.com)
- * @brief OLED显示任务接口
+ * @brief OLED显示任务入口
  * @version 0.1
- * @date 2026-06-13
+ * @date 2026-06-16
  *
  * @copyright Copyright (c) 2026 YitingBai. Licensed under the MIT License.
  *

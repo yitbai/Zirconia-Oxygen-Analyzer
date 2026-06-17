@@ -1,10 +1,12 @@
 /**
- * @file adc_sensor.h
+ * @file sensor_zro2_app.h
  * @author yitBai (yit.bai@outlook.com)
- * @brief 
- * @version 0.1
+ * @brief 氧化锆传感器的应用层采集任务
+ *        通过读取ads1115的数据，转化为电流信号
+ *        采集数据分别放入两个消息队列，供modbus和oled屏幕消费
+ * @version 0.2
  * @date 2026-06-16
- * 
+ *       2026-06-17 v0.2 新增为两个独立队列，避免两个消费者竞争
  * @copyright (c) 2026 YitingBai. Licensed under the MIT License.
  * 
  */
@@ -25,9 +27,8 @@ extern osMessageQueueId_t ZRO2_MbQueueHandle;
  * 
  */
 typedef struct {
-    int16_t raw;     ///< Conversion的原始数据
-    float current;   ///< 转化后的电压数据(V)
-    int error;       ///< 非0表示此采样周期 I2C 通信出错
+  int16_t raw;     ///< Conversion的原始数据
+  float current;   ///< 转化后的电压数据(V)
 } ZRO2_Msg_t;
 
 /**

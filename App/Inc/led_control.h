@@ -15,10 +15,10 @@
 #include "main.h"
 
 typedef struct {
-    // Add LED control related members here
-    GPIO_TypeDef *led_port; // LED灯连接的GPIO端口
-    uint16_t led_pin; // LED灯连接的引脚
-    int light_state; // LED灯点亮时的电平，0表示关闭，1表示点亮
+  // Add LED control related members here
+  GPIO_TypeDef *led_port; // LED灯连接的GPIO端口
+  uint16_t led_pin; // LED灯连接的引脚
+  int light_state; // LED灯点亮时的电平，0表示关闭，1表示点亮
 } LED_t;
 
 extern const LED_t leds[4];

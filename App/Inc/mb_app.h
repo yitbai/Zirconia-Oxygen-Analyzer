@@ -9,9 +9,9 @@
  *        - 读取上位机的设定数据并写入全局变量
  *            1. 探头温度设定值：读
  *            2. 开关状态：读
- * @version 0.2
+ * @version 0.2.1
  * @date 2026-06-12
- *       2026-06-16 重构为应用层业务实现
+ *       2026-06-16 v0.2 更名mb_app, 重构为应用层业务实现
  * @copyright (c) 2026 YitingBai. Licensed under the MIT License.
  *
  */
@@ -32,8 +32,8 @@ extern volatile uint16_t HEAT_ENABLE;
 
 /**
  * @brief 创建 Modbus 通信任务。
- *        注意！！！
- *        需在ZRO2_Sensor_Start后调用，依赖 ZRO2_QueueHandle 数据队列。
+ * @warning 注意！！！
+ *          需在ZRO2_Sensor_Start后调用，依赖 ZRO2_QueueHandle 数据队列。
  */
 void Mb_Comm_Start(void);
 

@@ -1,10 +1,10 @@
 /**
  * @file user_app.h
  * @author yitBai (yit.bai@outlook.com)
- * @brief 
- * @version 0.1
+ * @brief 用户程序入口、用户任务优先级定义
+ * @version 0.2
  * @date 2026-06-15
- * 
+ *       2026-06-16 新增用户任务优先级统一管理
  * @copyright (c) 2026 YitingBai. Licensed under the MIT License.
  * 
  */
@@ -22,9 +22,9 @@
 #include "cmsis_os2.h"
 
 enum USER_TASK_PRIORITY {
-    MB_COMM_PRIORITY = 24,
-    ADS_SENSOR_PRIORITY,
-    OLED_DISPLAY_PRIORITY,
+  MB_COMM_PRIORITY = 24,
+  ADS_SENSOR_PRIORITY,
+  OLED_DISPLAY_PRIORITY,
 };
 
 void User_App_Init(void);

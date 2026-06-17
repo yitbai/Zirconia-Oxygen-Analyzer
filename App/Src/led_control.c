@@ -13,17 +13,17 @@
 #include "cmsis_os2.h"
 
 void LED_On(LED_t *led) {
-    GPIO_PinState state = (led->light_state == 1) ? GPIO_PIN_SET : GPIO_PIN_RESET; // 点亮电平
-    HAL_GPIO_WritePin(led->led_port, led->led_pin, state);
+  GPIO_PinState state = (led->light_state == 1) ? GPIO_PIN_SET : GPIO_PIN_RESET; // 点亮电平
+  HAL_GPIO_WritePin(led->led_port, led->led_pin, state);
 }
 
 void LED_Off(LED_t *led) {
-    GPIO_PinState state = (led->light_state == 1) ? GPIO_PIN_RESET : GPIO_PIN_SET; // 关闭电平
-    HAL_GPIO_WritePin(led->led_port, led->led_pin, state);
+  GPIO_PinState state = (led->light_state == 1) ? GPIO_PIN_RESET : GPIO_PIN_SET; // 关闭电平
+  HAL_GPIO_WritePin(led->led_port, led->led_pin, state);
 }
 
 void LED_Toggle(LED_t *led) {
-    HAL_GPIO_TogglePin(led->led_port, led->led_pin);
+  HAL_GPIO_TogglePin(led->led_port, led->led_pin);
 }
 
 /* --------- 弃用 LED 闪烁测试任务 ---------------

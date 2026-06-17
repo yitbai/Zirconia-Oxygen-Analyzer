@@ -3,7 +3,7 @@
  * @author yitBai (yit.bai@outlook.com)
  * @brief OLED显示任务 - 通过消息队列接收温度和电流数据并实时刷新
  * @version 0.1
- * @date 2026-06-13
+ * @date 2026-06-16
  *
  * @copyright Copyright (c) 2026 YitingBai. Licensed under the MIT License.
  *

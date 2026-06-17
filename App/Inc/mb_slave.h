@@ -2,15 +2,16 @@
  * @file mb_slave.h
  * @author yitBai (yit.bai@outlook.com)
  * @brief 基于 FreeModbus(RTU) 的从站应用封装，使用 USART1 收发。
- *        对外提供保持寄存器(Holding Register)的读写访问，并通过一个独立的
- *        FreeRTOS 任务周期性调用 eMBPoll() 处理协议栈。
+ *        对外提供保持寄存器(Holding Register)的读写访问
+ *        MB_App_Init 启用一个独立的FreeRTOS 任务周期性调用 eMBPoll() 处理协议栈。
  *         
  *        定义了供上位机读写的保持寄存器
  *        对外提供了读写这些寄存器的使用方法
  *
- * @version 0.2
+ * @version 0.2.1
  * @date 2026-06-11
- *       2026-06-16 v0.2 重构为接口层
+ *       2026-06-16 v0.2 更名mb_slave.h重构为接口层
+ *                       将对特定寄存器的读写接口移动至此
  * @copyright (c) 2026 YitingBai. Licensed under the MIT License.
  *
  */
@@ -46,7 +47,7 @@ extern "C" {
 /**
  * @brief 初始化并启动 Modbus RTU 从站。
  *        完成 eMBInit() / eMBEnable()，并创建周期轮询任务。
- *        需在 osKernelInitialize() 之后、osKernelStart() 之前（或之后）调用。
+ * @warning 需在 osKernelInitialize() 之后、osKernelStart() 之前（或之后）调用。
  *
  * @return 0 成功，非 0 表示初始化失败（返回值为 eMBErrorCode）
  */
