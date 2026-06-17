@@ -21,10 +21,12 @@
 #include "sensor_zro2_app.h"
 #include "cmsis_os2.h"
 #include "tlc5615.h"
+#include "plc_output_app.h"
 
 enum USER_TASK_PRIORITY {
   MB_COMM_PRIORITY = 24,
   ADS_SENSOR_PRIORITY,
+  PLC_OUTPUT_PRIORITY,
   OLED_DISPLAY_PRIORITY,
 };
 

@@ -31,4 +31,5 @@ void User_App_Init( )
   ZRO2_Sensor_Start(ADS1115_PGA_2_048);
   Mb_Comm_Start();
   Oled_Display_Start();
+  PlcOutputStart();
 }

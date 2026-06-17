@@ -23,53 +23,52 @@
 osThreadId_t OledDisplayHandle = NULL;
 
 osThreadAttr_t OledDisplayAttr = {
-    .name = "Oled Display",
-    .stack_size = 256 * 4,
-    .priority = OLED_DISPLAY_PRIORITY,
+  .name = "Oled Display",
+  .stack_size = 256 * 4,
+  .priority = OLED_DISPLAY_PRIORITY,
 };
 
 
 static void OLED_DisplayRefresh(ZRO2_Msg_t msg)
 {
-    char buf[24];
+  char buf[24];
 
-    OLED_NewFrame();
+  OLED_NewFrame();
 
+  snprintf(buf, sizeof(buf), "RAW: %d", msg.raw);
+  OLED_PrintASCIIString(0, 0, buf, &afont16x8, OLED_COLOR_NORMAL);
 
-        snprintf(buf, sizeof(buf), "RAW: %d", msg.raw);
-        OLED_PrintASCIIString(0, 0, buf, &afont16x8, OLED_COLOR_NORMAL);
+  snprintf(buf, sizeof(buf), "Volt: %.2f mV", msg.current * 1000.0f);
+  OLED_PrintASCIIString(0, 20, buf, &afont16x8, OLED_COLOR_NORMAL);
 
-        snprintf(buf, sizeof(buf), "Volt: %.2f mV", msg.current * 1000.0f);
-        OLED_PrintASCIIString(0, 20, buf, &afont16x8, OLED_COLOR_NORMAL);
-
-    OLED_ShowFrame();
+  OLED_ShowFrame();
 }
 
 void Oled_Display_Task(void *argument)
 {
-    (void)argument;
+  (void)argument;
 
-    ZRO2_Msg_t msg;
-    osStatus_t status;
+  ZRO2_Msg_t msg;
+  osStatus_t status;
 
-    OLED_Init(); ///< 调度器已启动，在任务内初始化 OLED（依赖 I2C 互斥锁）
+  OLED_Init(); ///< 调度器已启动，在任务内初始化 OLED（依赖 I2C 互斥锁）
 
-    for (;;)
+  for (;;)
+  {
+    status = osMessageQueueGet(ZRO2_OledQueueHandle, &msg, NULL, 100);
+
+    if (status == osOK)
     {
-        status = osMessageQueueGet(ZRO2_OledQueueHandle, &msg, NULL, 100);
-
-        if (status == osOK)
-        {
-            OLED_DisplayRefresh(msg);
-        }
-        osDelay(10);
+      OLED_DisplayRefresh(msg);
     }
+    osDelay(10);
+  }
 }
 
 
 
 void Oled_Display_Start()
 {
-    /// OLED 初始化已移入任务体（OLED_Init 依赖 I2C 互斥锁，须在调度器启动后执行）
-    OledDisplayHandle = osThreadNew(Oled_Display_Task, NULL, &OledDisplayAttr);
+  /// OLED 初始化已移入任务体（OLED_Init 依赖 I2C 互斥锁，须在调度器启动后执行）
+  OledDisplayHandle = osThreadNew(Oled_Display_Task, NULL, &OledDisplayAttr);
 }

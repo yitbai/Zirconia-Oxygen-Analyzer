@@ -4,9 +4,10 @@
  * @brief 氧化锆传感器的应用层采集任务
  *        通过读取ads1115的数据，转化为电流信号
  *        采集数据分别放入两个消息队列，供modbus和oled屏幕消费
- * @version 0.2
+ * @version 0.2.1
  * @date 2026-06-16
  *       2026-06-17 v0.2 新增为两个独立队列，避免两个消费者竞争
+ *                  v0.2.1 新增氧气浓度计算的消息队列
  * @copyright (c) 2026 YitingBai. Licensed under the MIT License.
  * 
  */
@@ -29,6 +30,8 @@ osThreadAttr_t Zro2_Sensor_Attr = {
 osMessageQueueId_t ZRO2_OledQueueHandle = NULL;
 /// 采集数据投递给 Modbus 通信任务的消息队列
 osMessageQueueId_t ZRO2_MbQueueHandle = NULL;
+/// 采集数据投递给 PLC 标准信号输出的消息队列
+osMessageQueueId_t O2_CalcQueueHandle = NULL;
 
 /**
  * @brief 开启ZRO2的循环采样任务
@@ -51,9 +54,10 @@ void ZRO2_Sensor_Task(void* argument)
     msg.raw = ADS1115_ReadConversion();
     msg.current = ADS1115_RawToVoltage(msg.raw);
 
-    /// 同一份数据分别投递给两个消费者，互不影响
+    /// 同一份数据分别投递给三个消费者，互不影响
     (void)osMessageQueuePut(ZRO2_OledQueueHandle, &msg, 0, 0);
     (void)osMessageQueuePut(ZRO2_MbQueueHandle, &msg, 0, 0);
+    (void)osMessageQueuePut(O2_CalcQueueHandle, &msg, 0, 0);
 
     osDelay(SENSOR_SAMPLE_INTERVAL); ///< 采样周期
   }
@@ -63,9 +67,10 @@ void ZRO2_Sensor_Start(ADS1115_PGA_t pga)
 {
     /// 1. 创建同步对象（信号量/互斥锁）——非阻塞，可在调度器启动前执行
     ADS1115_Init();
-    /// 2. 创建两个消息队列：分别供 OLED 显示与 Modbus 通信使用
+    /// 2. 创建三个消息队列：分别供 OLED 显示、 Modbus 通信与氧气浓度计算使用
     ZRO2_OledQueueHandle = osMessageQueueNew(8, sizeof(ZRO2_Msg_t), NULL);
     ZRO2_MbQueueHandle   = osMessageQueueNew(8, sizeof(ZRO2_Msg_t), NULL);
+    O2_CalcQueueHandle  = osMessageQueueNew(8, sizeof(ZRO2_Msg_t), NULL);
     /// 3. 循环采集任务（硬件配置在任务体内完成，确保调度器已启动）
     osThreadNew(ZRO2_Sensor_Task, (void *)(uint32_t)pga, &Zro2_Sensor_Attr);
 }
