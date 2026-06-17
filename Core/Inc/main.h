@@ -67,12 +67,6 @@ void Error_Handler(void);
 #define LED3_GPIO_Port GPIOC
 #define DAC_CS_Pin GPIO_PIN_4
 #define DAC_CS_GPIO_Port GPIOA
-#define KEY0_Pin GPIO_PIN_8
-#define KEY0_GPIO_Port GPIOC
-#define KEY1_Pin GPIO_PIN_9
-#define KEY1_GPIO_Port GPIOC
-#define KEY2_Pin GPIO_PIN_2
-#define KEY2_GPIO_Port GPIOD
 
 /* USER CODE BEGIN Private defines */
 
