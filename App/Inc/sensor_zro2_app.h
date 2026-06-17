@@ -4,9 +4,10 @@
  * @brief 氧化锆传感器的应用层采集任务
  *        通过读取ads1115的数据，转化为电流信号
  *        采集数据分别放入两个消息队列，供modbus和oled屏幕消费
- * @version 0.2
+ * @version 0.2.1
  * @date 2026-06-16
  *       2026-06-17 v0.2 新增为两个独立队列，避免两个消费者竞争
+ *                  v0.2.1 新增 氧气浓度计算的消息队列
  * @copyright (c) 2026 YitingBai. Licensed under the MIT License.
  * 
  */
@@ -21,6 +22,8 @@
 extern osMessageQueueId_t ZRO2_OledQueueHandle;
 /// 采集数据投递给 Modbus 通信任务的消息队列
 extern osMessageQueueId_t ZRO2_MbQueueHandle;
+/// 采集数据投递给 氧气浓度计的消息队列
+extern osMessageQueueId_t O2_CalcQueueHandle;
 
 /**
  * @brief ZRO2消息队列结构体

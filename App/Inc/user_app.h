@@ -25,11 +25,14 @@
 #include "pwm.h"
 #include "pwm_temp_app.h"
 #include "o2_sensor.h"
+#include "tlc5615.h"
+#include "plc_output_app.h"
 
 enum USER_TASK_PRIORITY {
   MB_COMM_PRIORITY = 24,
   PWM_TEMO_CTRL_PRIORITY,
   ADS_SENSOR_PRIORITY,
+  PLC_OUTPUT_PRIORITY,
   OLED_DISPLAY_PRIORITY,
 };
 
