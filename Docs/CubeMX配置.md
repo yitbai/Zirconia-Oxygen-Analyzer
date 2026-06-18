@@ -1,5 +1,7 @@
 # 实际CubeMX配置
 
+芯片：STM32F411RCT6 | 外部晶振：8MHz | 主频：100MHz
+
 ## 引脚
 
 > ads1115, oled-display
@@ -47,3 +49,32 @@
 ## 使用中断资源
 
 USART1, I2C2_EV/ER, TIM4, SysTick + FreeRTOS 异常
+
+## USART1
+
+| 配置项 | 设置值 |
+|--------|--------|
+| Mode | **Asynchronous** |
+| Baud Rate | **115200** |
+| Word Length | 8 Bits |
+| Parity | None |
+| Stop Bits | 1 |
+| Hardware Flow Control | Disable |
+
+**DMA Settings（推荐）：**
+- Add → USART1_RX（Mode: Circular, Data Width: Byte）
+- Add → USART1_TX（Mode: Normal, Data Width: Byte）
+
+**NVIC Settings：**
+- 勾选 USART1 global interrupt
+
+## FreeRTOS
+
+**General Settings：**
+
+| 配置项 | 设置值 | 说明 |
+|--------|--------|------|
+| Interface | **CMSIS_V2** | 推荐CMSIS-RTOS V2 API |
+| Heap Size | **0x2000** (8KB) | 任务栈+动态分配 |
+| Timer Task Priority | **osPriorityNormal** | |
+| Timer Task Stack Size | **256** words (1KB) | |

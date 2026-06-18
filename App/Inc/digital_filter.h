@@ -1,3 +1,15 @@
+/**
+ * @file digital_filter.h
+ * @author yitBai (yit.bai@outlook.com)
+ * @brief 对ads1115电流值进行数字滤波处理
+ *        含均值滤波，一阶惯性滤波的函数实现
+ * @version 0.1
+ * @date 2026-06-18
+ * 
+ * @copyright (c) 2026 YitingBai. Licensed under the MIT License.
+ * 
+ */
+
 #ifndef DIGITAL_FILTER_H_
 #define DIGITAL_FILTER_H_
 
