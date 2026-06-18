@@ -117,7 +117,7 @@ static const float tc_table[][2] = {
 /* ============================================================
    五、ADC读取函数
    功能：读取指定ADC通道的电压值
-   参数：channel = ADC通道号（如 ADC_CHANNEL_7 或 ADC_CHANNEL_9）
+   参数：channel = ADC通道号（如 ADC_CHANNEL_1 或 ADC_CHANNEL_9）
    返回：电压值，单位伏特（V），范围 0~3.3V
    ============================================================ */
 
@@ -311,8 +311,8 @@ void save_temp(float temp)
  */
 float get_temp(void)
 {
-    /* 第一步：读取冷端电压（PA7引脚，ADC通道7） */
-    cold_voltage = read_adc_channel(ADC_CHANNEL_7);
+    /* 第一步：读取冷端电压（PA1引脚，ADC通道1） */
+    cold_voltage = read_adc_channel(ADC_CHANNEL_1);
     cold_temp = voltage_to_cold_temp(cold_voltage);
     
     /* 第二步：读取热端电压（PB1引脚，ADC通道9） */

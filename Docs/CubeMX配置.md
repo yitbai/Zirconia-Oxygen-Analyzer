@@ -22,12 +22,17 @@
 /*----------------- 胡佳 -----------------*/
 
 > 热电偶温度测量
-- PA7:  冷端测温
-- PB1:  热端测温
+- PA1:  ADC1_IN1  /// 冷端测温
+- PB1:  ADC1_IN9  /// 热端测温
 
 > EEPROM
 - PB6:  I2C1_SCL
 - PB7:  I2C1_SDA
+
+> tlc5615
+- PA4:  DAC_CS
+- PA5:  SPI1_SCK
+- PA7:  SPI1_MOSI
 
 ## TIM
 
