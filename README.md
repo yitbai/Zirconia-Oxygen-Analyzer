@@ -60,8 +60,8 @@
 
 | 外设 | 用途 | 引脚 |
 |------|------|------|
-| I2C1 | ADS1115 ADC 通信 | PB6(SCL), PB7(SDA) |
-| I2C2 | OLED 显示屏 | PB10(SCL), PB9(SDA) |
+| I2C1 | ADS1115 ADC 通信、OLED 显示器 | PB6(SCL), PB7(SDA) |
+| I2C2 | EEPROM | PB10(SCL), PB9(SDA) |
 | USART1 | Modbus RTU (DMA) | PA9(TX), PA10(RX) |
 | SPI1 | TLC5615 DAC | PA5(SCK), PA7(MOSI) |
 | TIM3 CH1 | PWM 温度控制 | PA6 |
