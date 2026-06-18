@@ -16,8 +16,11 @@
 #include "stm32f4xx_hal.h"
 #include "user_app.h"
 #include "cmsis_os2.h"
+#include "digital_filter.h"
 
 #define SENSOR_SAMPLE_INTERVAL 100
+#define ZRO2_FILTER_MEAN_WINDOW 8
+#define ZRO2_FILTER_INERTIA_ALPHA 0.2f
 
 /* ----------- Task ------------------ */
 
@@ -42,18 +45,27 @@ osMessageQueueId_t O2_CalcQueueHandle = NULL;
 void ZRO2_Sensor_Task(void* argument)
 {
   ADS1115_PGA_t pga = (ADS1115_PGA_t)(uint32_t)argument;
+  static DigitalFilter_Mean_t meanFilter;
+  static DigitalFilter_Inertia_t inertiaFilter;
+  static float meanBuffer[ZRO2_FILTER_MEAN_WINDOW];
 
   /// 调度器已启动，此处再做依赖 I2C/信号量的硬件配置
   ADS1115_SetPGA(pga);
+  DigitalFilter_MeanInit(&meanFilter, meanBuffer, ZRO2_FILTER_MEAN_WINDOW);
+  DigitalFilter_InertiaInit(&inertiaFilter, ZRO2_FILTER_INERTIA_ALPHA);
 
   for(;;) {
     ZRO2_Msg_t msg;
+    float voltage;
+    float meanVoltage;
 
     ADS1115_StartMeasure();
     osDelay(ADS1115_CONV_DELAY_MS); ///< 等待转换完成
 
     msg.raw = ADS1115_ReadConversion();
-    msg.current = ADS1115_RawToVoltage(msg.raw);
+    voltage = ADS1115_RawToVoltage(msg.raw);
+    meanVoltage = DigitalFilter_MeanUpdate(&meanFilter, voltage);
+    msg.current = DigitalFilter_InertiaUpdate(&inertiaFilter, meanVoltage);
 
     /// 同一份数据分别投递给三个消费者，互不影响
     (void)osMessageQueuePut(ZRO2_OledQueueHandle, &msg, 0, 0);
