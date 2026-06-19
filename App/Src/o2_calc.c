@@ -16,10 +16,12 @@
 #define R_CONST      8.314f
 #define N_CONST      4.0f
 #define F_CONST      96485.0f
-#define O2_REF_FRAC  0.21f
+#define O2_REF_FRAC  0.206f
 
 float O2_Calculate(float emf_v, float temp_c)
 {
+    emf_v = emf_v/100.0f;
+
     float temp_k = temp_c + 273.15f;
 
     if (temp_k < 1.0f) {
@@ -34,5 +36,5 @@ float O2_Calculate(float emf_v, float temp_c)
 
     float o2_frac = O2_REF_FRAC * expf(exponent);
 
-    return o2_frac * 100.0f;
+    return o2_frac * 10.0f;
 }
