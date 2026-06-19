@@ -76,8 +76,9 @@
 |------|------|
 | STM32CubeMX | 6.17.0 |
 | CMake | ≥ 3.22 |
-| arm-none-eabi-gcc | - |
-| OpenOCD | - |
+| Ninja | 1.12.1 |
+| arm-none-eabi-gcc | 15.2.1 |
+| OpenOCD | 0.12.0 |
 
 ## 构建
 
