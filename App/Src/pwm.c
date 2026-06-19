@@ -10,7 +10,7 @@
 
 #include "pwm.h"
 
-extern TIM_HandleTypeDef htim3;  // CubeMX 生成的 TIM1 句柄 (CH1 PA8 加热器PWM)
+extern TIM_HandleTypeDef htim3;  // CubeMX 生成的 TIM1 句柄 (CH1 PA6 加热器PWM)
 
 static uint16_t current_duty = 0;
 
