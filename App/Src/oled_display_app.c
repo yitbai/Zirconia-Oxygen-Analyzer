@@ -2,9 +2,9 @@
  * @file oled_display.c
  * @author yitBai (yit.bai@outlook.com)
  * @brief OLED显示任务 - 通过消息队列接收温度和电流数据并实时刷新
- * @version 0.1
+ * @version 0.2
  * @date 2026-06-16
- *
+ *       2026-06-19 新增氧气浓度显示
  * @copyright Copyright (c) 2026 YitingBai. Licensed under the MIT License.
  *
  */
@@ -40,6 +40,9 @@ static void OLED_DisplayRefresh(ZRO2_Msg_t msg)
 
   snprintf(buf, sizeof(buf), "Volt: %.2f mV", msg.current * 1000.0f);
   OLED_PrintASCIIString(0, 20, buf, &afont16x8, OLED_COLOR_NORMAL);
+
+  snprintf(buf, sizeof(buf), "O2: %.1f %%Vol", msg.o2 * 10.0f);
+  OLED_PrintASCIIString(0, 40, buf, &afont16x8, OLED_COLOR_NORMAL);
 
   OLED_ShowFrame();
 }

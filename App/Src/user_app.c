@@ -32,5 +32,5 @@ void User_App_Init( )
   Mb_Comm_Start();
   Oled_Display_Start();
   Pwm_Temp_Ctrl_Start();   ///< 探头温度PWM控制
-  PlcOutputStart();
+  Plc_Output_Start();     ///< 使用tlc5615输出氧含量
 }

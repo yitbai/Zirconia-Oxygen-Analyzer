@@ -46,6 +46,7 @@ static void Mb_Comm_Task(void *argument)
     if (status == osOK) {
       MB_App_SetHolding(MB_APP_REG_ADS1115_RAW, (uint16_t)msg.raw);
       MB_App_SetHolding(MB_APP_REG_ADS1115_MV, (uint16_t)(msg.current * 1000.0f));
+      MB_App_SetHolding(MB_APP_REG_O2_CONCENTRATION, (uint16_t)(msg.o2 * 10.0f));
     }
 
     SET_TEMP = mb_comm_get_probe_set_temp();

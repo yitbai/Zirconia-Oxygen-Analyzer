@@ -10,7 +10,7 @@
  * @copyright (c) 2026 YitingBai. Licensed under the MIT License.
  */
 
-#include "o2_sensor.h"
+#include "o2_calc.h"
 #include <math.h>
 
 #define R_CONST      8.314f

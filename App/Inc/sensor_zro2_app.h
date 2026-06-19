@@ -7,7 +7,7 @@
  * @version 0.2.1
  * @date 2026-06-16
  *       2026-06-17 v0.2 新增为两个独立队列，避免两个消费者竞争
- *                  v0.2.1 新增 氧气浓度计算的消息队列
+ *       2026-06-19 v0.2.2 新增给PLC输出的消息队列
  * @copyright (c) 2026 YitingBai. Licensed under the MIT License.
  * 
  */
@@ -22,8 +22,8 @@
 extern osMessageQueueId_t ZRO2_OledQueueHandle;
 /// 采集数据投递给 Modbus 通信任务的消息队列
 extern osMessageQueueId_t ZRO2_MbQueueHandle;
-/// 采集数据投递给 氧气浓度计的消息队列
-extern osMessageQueueId_t O2_CalcQueueHandle;
+/// 采集数据投递给 PLC输出的消息队列
+extern osMessageQueueId_t ZRO2_PlcQueueHandle;
 
 /**
  * @brief ZRO2消息队列结构体
@@ -32,6 +32,7 @@ extern osMessageQueueId_t O2_CalcQueueHandle;
 typedef struct {
   int16_t raw;     ///< Conversion的原始数据
   float current;   ///< 转化后的电压数据(V)
+  float o2;
 } ZRO2_Msg_t;
 
 /**

@@ -12,6 +12,6 @@
 #ifndef PLC_OUTPUT_H_
 #define PLC_OUTPUT_H_
 
-void PlcOutputStart(void);
+void Plc_Output_Start(void);
 
 #endif // PLC_OUTPUT_H_

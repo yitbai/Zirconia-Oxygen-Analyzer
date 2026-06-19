@@ -35,7 +35,7 @@ osMessageQueueId_t ZRO2_OledQueueHandle = NULL;
 /// 采集数据投递给 Modbus 通信任务的消息队列
 osMessageQueueId_t ZRO2_MbQueueHandle = NULL;
 /// 采集数据投递给 PLC 标准信号输出的消息队列
-osMessageQueueId_t O2_CalcQueueHandle = NULL;
+osMessageQueueId_t ZRO2_PlcQueueHandle = NULL;
 
 /**
  * @brief 开启ZRO2的循环采样任务
@@ -64,13 +64,11 @@ void ZRO2_Sensor_Task(void* argument)
 
     msg.raw = ADS1115_ReadConversion();
     voltage = ADS1115_RawToVoltage(msg.raw);
+
+    /*--------------数字滤波-----------------------------------------------------*/
+
     meanVoltage = DigitalFilter_MeanUpdate(&meanFilter, voltage);
     msg.current = DigitalFilter_InertiaUpdate(&inertiaFilter, meanVoltage);
-
-    /// 同一份数据分别投递给三个消费者，互不影响
-    (void)osMessageQueuePut(ZRO2_OledQueueHandle, &msg, 0, 0);
-    (void)osMessageQueuePut(ZRO2_MbQueueHandle, &msg, 0, 0);
-    (void)osMessageQueuePut(O2_CalcQueueHandle, &msg, 0, 0);
 
     /*------------------氧浓度计算---------------------*/
 
@@ -78,8 +76,15 @@ void ZRO2_Sensor_Task(void* argument)
     float temp_c = SET_TEMP;
     float o2 = O2_Calculate(emf_v, temp_c);
     if (o2 >= 0.0f) {
-      MB_App_SetHolding(MB_APP_REG_O2_CONCENTRATION, (uint16_t)(o2 * 10.0f));
+      msg.o2 = o2;
+    }else{
+      msg.o2 = 99;
     }
+
+    /// 同一份数据分别投递给三个消费者，互不影响
+    (void)osMessageQueuePut(ZRO2_OledQueueHandle, &msg, 0, 0);
+    (void)osMessageQueuePut(ZRO2_MbQueueHandle, &msg, 0, 0);
+    (void)osMessageQueuePut(ZRO2_PlcQueueHandle, &msg, 0, 0);
 
     osDelay(SENSOR_SAMPLE_INTERVAL); ///< 采样周期
   }
@@ -92,7 +97,7 @@ void ZRO2_Sensor_Start(ADS1115_PGA_t pga)
     /// 2. 创建三个消息队列：分别供 OLED 显示、 Modbus 通信与氧气浓度计算使用
     ZRO2_OledQueueHandle = osMessageQueueNew(8, sizeof(ZRO2_Msg_t), NULL);
     ZRO2_MbQueueHandle   = osMessageQueueNew(8, sizeof(ZRO2_Msg_t), NULL);
-    O2_CalcQueueHandle  = osMessageQueueNew(8, sizeof(ZRO2_Msg_t), NULL);
+    ZRO2_PlcQueueHandle  = osMessageQueueNew(8, sizeof(ZRO2_Msg_t), NULL);
     /// 3. 循环采集任务（硬件配置在任务体内完成，确保调度器已启动）
     osThreadNew(ZRO2_Sensor_Task, (void *)(uint32_t)pga, &Zro2_Sensor_Attr);
 }

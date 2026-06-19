@@ -24,7 +24,7 @@
 #include "pid.h"
 #include "pwm.h"
 #include "pwm_temp_app.h"
-#include "o2_sensor.h"
+#include "o2_calc.h"
 #include "tlc5615.h"
 #include "plc_output_app.h"
 
