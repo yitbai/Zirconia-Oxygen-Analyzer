@@ -26,8 +26,19 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            gcc-arm-none-eabi g++-arm-none-eabi libnewlib-arm-none-eabi \
-            cmake ninja-build
+            gcc-arm-none-eabi cmake ninja-build
+          # newlib 在部分发行版中是独立包；没有它就没有 nano.specs，下一步会报出来
+          sudo apt-get install -y --no-install-recommends libnewlib-arm-none-eabi || true
+
+      - name: 检查工具链
+        run: |
+          arm-none-eabi-gcc --version | head -1
+          specs="$(arm-none-eabi-gcc -print-file-name=nano.specs)"
+          echo "nano.specs: ${specs}"
+          if [ ! -f "${specs}" ]; then
+            echo "::error::缺少 nano.specs，链接时会因 --specs=nano.specs 失败"
+            exit 1
+          fi
 
       - name: 配置（Release）
         run: cmake --preset Release
