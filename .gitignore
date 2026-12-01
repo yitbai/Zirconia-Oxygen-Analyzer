@@ -25,3 +25,6 @@ CMakeUserPresets.json
 
 # AI 协作者的计划文件，不入库
 .mimocode/
+
+# 例外：主机侧单测的 Makefile 是手写的，需要入库
+!tests/host/Makefile

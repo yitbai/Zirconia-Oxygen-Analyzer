@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  host-tests:
+    name: 主机侧单测（算法）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 编译并运行
+        run: make -C tests/host test
+
+  firmware:
+    name: 交叉编译（arm-none-eabi）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装工具链
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc-arm-none-eabi g++-arm-none-eabi libnewlib-arm-none-eabi \
+            cmake ninja-build
+
+      - name: 配置（Release）
+        run: cmake --preset Release
+
+      - name: 编译
+        run: cmake --build build/Release
+
+      - name: 产物大小
+        run: arm-none-eabi-size build/Release/ZrO2_Analyzer.elf

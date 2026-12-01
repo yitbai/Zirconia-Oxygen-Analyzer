@@ -1,5 +1,7 @@
 # Zirconia Oxygen Analyzer
 
+![CI](https://github.com/yitbai/Zirconia-Oxygen-Analyzer/actions/workflows/ci.yml/badge.svg)
+
 基于 STM32F411 的氧化锆氧浓度分析仪
 
 > 作者：Yiting Bai（GitHub [@yitbai](https://github.com/yitbai)，代码中的 `yitBai` 为同一人）
@@ -139,6 +141,31 @@ cmake --build build/Debug
 - `Debug`: `-O0 -g3` (调试优化)
 - `Release`: `-Os` (体积优化)
 
+### 测试（主机侧，不需要 ARM 工具链）
+
+三个核心算法模块不依赖 HAL，可以直接在 PC 上用 gcc 编译测试：
+
+```bash
+make -C tests/host test
+```
+
+共 33 项断言，覆盖：
+
+| 模块 | 测什么 |
+|---|---|
+| `o2_calc` | 参考气自洽（0 mV → 20.6%）、EMF 正负的方向性、温度补偿方向、开氏温度与指数越界的保护 |
+| `digital_filter` | 滑动平均的窗口语义（未填满时除以实际点数、填满后环形覆盖）、空指针与空缓冲区退化、一阶惯性的首帧直通与 α 越界回落 |
+| `pid` | 比例/积分输出、输出限幅、抗积分饱和（积分被钳在输出限幅）、微分跃变、复位 |
+
+### CI
+
+`.github/workflows/ci.yml` 两个 job：
+
+| job | 做什么 |
+|---|---|
+| `host-tests` | `make -C tests/host test`，算法回归 |
+| `firmware` | 装 `gcc-arm-none-eabi`，`cmake --preset Release && cmake --build`，确认固件能交叉编译，并打印 `arm-none-eabi-size` |
+
 ## 烧录与调试
 
 使用 CMSIS-DAP 调试器，通过 OpenOCD 烧录与调试。`cmake --preset Debug` 会生成
@@ -168,6 +195,7 @@ Zirconia-Oxygen-Analyzer/
 │   └── oled/             # OLED 驱动库
 ├── Middlewares/          # FreeRTOS 内核
 ├── Docs/                 # 设计文档：业务逻辑、器件手册要点、CubeMX 配置
+├── tests/host/           # 主机侧单测（gcc 直接编译，不依赖 ARM 工具链）
 ├── assets/               # 实拍图与截图（拍摄要求见 assets/README.md）
 ├── cmake/                # 工具链配置
 ├── CMakeLists.txt
