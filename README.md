@@ -166,6 +166,15 @@ make -C tests/host test
 | `host-tests` | `make -C tests/host test`，算法回归 |
 | `firmware` | 装 `gcc-arm-none-eabi`，`cmake --preset Release && cmake --build`，确认固件能交叉编译，并打印 `arm-none-eabi-size` |
 
+### 实测资源占用（CI 上的 Release 构建）
+
+| 项 | 用量 | 占比 |
+|---|---|---|
+| FLASH | 58,592 B / 256 KB | 22.35 % |
+| RAM | 23,968 B / 128 KB | 18.29 % |
+
+工具链 `arm-none-eabi-gcc 14.2.1`（Ubuntu 源）。数字取自 CI 日志，可复现。
+
 ## 烧录与调试
 
 使用 CMSIS-DAP 调试器，通过 OpenOCD 烧录与调试。`cmake --preset Debug` 会生成
