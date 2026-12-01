@@ -1,5 +1,5 @@
 /**
- * @file mb_comm.c
+ * @file mb_app.c
  * @author yitBai (yit.bai@outlook.com)
  * @brief 使用 Modbus 与上位机通信。负责：
  *        - 将 ads1115 的采样数据写入保存寄存器

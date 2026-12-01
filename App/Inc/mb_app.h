@@ -1,6 +1,6 @@
 /**
  * @file mb_app.h
- * @author yitBai (yit.bai@outout.com)
+ * @author yitBai (yit.bai@outlook.com)
  * @brief 使用 Modbus 与上位机通信。负责：
  *        - 将 ads1115 的采样数据写入保存寄存器
  *            1. 从 ZRO2_QueueHandle 消息队列获得原始数据
