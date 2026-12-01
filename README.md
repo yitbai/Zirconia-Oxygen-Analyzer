@@ -35,7 +35,7 @@
 | 控温精度 | 750 ± 1 ℃ | 设计报告实测 |
 | 响应时间 | ≤ 5 s | 设计报告实测 |
 | ADC | 16 位，PGA ±2.048 V，62.5 μV/LSB，128 SPS | `App/Src/ads1115.c` 配置 |
-| 采样 / 显示 / 通信周期 | 100 / 100 / 100 ms | 代码常量 |
+| 采样 / 控温 / 通信 / 显示周期 | 100 / 50 / 100 / 100 ms | 代码常量 |
 | 队列 | 3 条 × 深度 8，可缓存 800 ms | `App/Src/sensor_zro2_app.c` |
 
 ## 系统架构
@@ -53,7 +53,7 @@
 | ZRO2 采集 | 100 ms（另等 10 ms 转换完成） | 26 | ADS1115 采样 → 两级滤波 → 能斯特方程 → 三路队列 | `App/Src/sensor_zro2_app.c:102` |
 | Modbus 应用 | 100 ms | 24 | 最新值写入保持寄存器；读设定温度与加热开关 | `App/Src/mb_app.c:62` |
 | Modbus 协议栈 | 1 ms 轮询 | 24 | FreeModbus RTU 状态机 | `App/Src/mb_slave.c:89` |
-| OLED 显示 | 10 ms | 28 | 取队列刷显存（阻塞 I2C） | `App/Src/oled_display_app.c:76` |
+| OLED 显示 | 10 ms 轮询，数据 100 ms 到达（约 10 Hz） | 28 | 取队列刷显存（阻塞 I2C） | `App/Src/oled_display_app.c:76` |
 | PWM 控温 | 50 ms | 25 | PID → TIM3 CH1 占空比，并写 EEPROM | `App/Src/pwm_temp_app.c:83` |
 | PLC 输出 | 100 ms | 27 | 氧浓度 → TLC5615 DAC | `App/Src/plc_out_app.c:52` |
 | defaultTask | 1 ms | 24 | CubeMX 生成的占位线程，空循环 | `Core/Src/freertos.c:115` |
