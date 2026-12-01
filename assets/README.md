@@ -1,23 +1,20 @@
-# 素材（实拍图与截图）
+# 素材（图与截图）
 
-本目录放 README 引用的图。二进制文件请控制体积：单张 **< 300 KB**，
-长边 1600 px 以内，优先 JPEG/WebP；GIF 控制在 2 MB 以内。
+README 与 `Docs/` 引用的图都在这里。单张已控制在 400 KB 以内，避免拖慢 clone。
 
-| 文件 | 内容 | 拍摄 / 截取要点 |
-|---|---|---|
-| `board.jpg` | 整机：开发板 + 传感器接口 + 与上位机的连线 | 正面俯拍，丝印与接线可见，背景干净 |
-| `oled.jpg` | OLED 实拍：RAW 值与电压两行读数 | 屏幕占画面 60% 以上，压低 ISO 避免反光 |
-| `modbus.png` | Modbus 上位机（Modbus Poll / QModMaster）读保持寄存器 | 一张图里同时出现从站地址、功能码、寄存器值、通信计数 |
-| `demo.gif` | 可选：读数随探头温度变化的 5~8 秒动图 | 10 fps、480 px 宽、`ffmpeg -i in.mp4 -vf "fps=10,scale=480:-1" -t 8 demo.gif` |
+| 文件 | 内容 | 来源 | 用在哪 |
+|---|---|---|---|
+| `oled.jpg` | OLED 实拍：RAW / 电压 / 氧浓度三行读数 | 调试现场拍摄 | README 第一屏 |
+| `modbus.png` | Modbus 主站读取 6 个保持寄存器 | 摩尔信使截屏 | README「验证」 |
+| `architecture.png` | 四层软件架构 | 设计报告重绘 | README「系统架构」 |
+| `tasks.png` | 任务创建顺序 | 设计报告重绘 | `Docs/软件设计-任务流程.md` |
+| `flow-sensor.png` | 采集任务流程 | 设计报告重绘 | 同上 |
+| `flow-modbus.png` | Modbus 通信任务流程 | 设计报告重绘 | 同上 |
+| `flow-oled.png` | 显示任务流程 | 设计报告重绘 | 同上 |
+| `dataflow.png` | 队列与共享变量数据流 | 设计报告重绘 | 同上 |
 
-## 放进 README 的位置
+## 再补素材时
 
-- `board.jpg` —— 放在标题下、项目简介之后，作为第一屏。
-- `oled.jpg` —— 放在"功能特性"表格之后。
-- `modbus.png` —— 放在"验证"一节。
-- `demo.gif` —— 若有，替代 `board.jpg` 作为第一屏，静态图下移。
-
-## 注意
-
-- 照片里不要出现宿舍、工位、门牌、他人正脸等可识别信息。
-- 上位机截图里不要带学校/队名、内网 IP、个人路径。
+- 新增图请控制在 **< 400 KB**（`magick input.png -resize 1400x -strip output.png`），
+  动图用 `ffmpeg -i in.mp4 -vf "fps=10,scale=480:-1" -t 8 demo.gif`。
+- 照片里不要出现宿舍、工位、门牌、他人正脸；截图里不要带学校/队名、内网 IP、个人路径。
